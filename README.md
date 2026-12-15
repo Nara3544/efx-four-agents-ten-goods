@@ -1,13 +1,10 @@
-# Complete EFX₀ for four agents, ten goods, and at most four good types
+# Complete EFX₀ for four agents and ten goods: verified cases
 
-This computer-assisted result proves that a **complete EFX₀ allocation exists** when four agents must divide ten indivisible goods of at most four types. Each agent assigns an arbitrary nonnegative real value to each type, additively, and values every copy within that type equally. Different agents can disagree about any type. Under EFX₀, deleting any one good from another agent's bundle, even a zero-valued good, removes envy.
+The unrestricted four-agent, ten-good case is not resolved here.
 
-All nine type multiplicities have been checked, including `(3,3,2,2)`, which timed out in a prior public run. The checker verifies coverage of real-valued profiles, including zero values and ties; it does not sample profiles.
+- **[Up to five common good types](five-types/REVIEW5.md).** Complete EFX₀ exists for arbitrary nonnegative real additive values when there are at most five good types (copies within a type have equal value for each agent, but agents may disagree with one another). All seven multiplicities of five types were regenerated and replayed with two independent exact C++ verifiers. The generated certificates require about 2.6 GB; the repository ships only the sources and regeneration instructions.
+- **[A condition on the values, with no restriction on good types](FLOOR.md).** A separate hand proof covers all profiles satisfying an explicit floor test per agent. For instance, it covers all profiles where each agent values every triple at least as much as any singleton, even if all ten goods are different. `verify_floor.py` provides diagnostic tests, not a premise of the proof.
+- **[Up to four types, lighter Python reproduction](REVIEW.md).** An earlier source-only proof is retained for a smaller independent replay.
+- **[One secretive agent](SECRETIVE.md).** A separate theorem: for n≥3, a fixed partition that works whichever block the secretive agent takes is guaranteed exactly for m≤n+2. This is not an ordinary EFX₀ counterexample.
 
-[Review the theorem, proof, replay commands, and audit checklist](REVIEW.md).
-
-**Limits:** The unrestricted four-agent, ten-good case is not resolved by this result. This research note and its AI-assisted code have not undergone external peer review or full Lean formalization. No priority claim is made.
-
-## Separate theorem: one secretive agent
-
-[Sharp threshold for secretive EFX₀](SECRETIVE.md): for n≥3 an allocation partition that works whichever block one unknown agent takes is guaranteed exactly for m≤n+2. This is a separate theorem, not a disproof of ordinary EFX₀. See its proof for the monotone-valuation positive result and additive counterexamples.
+Under EFX₀, removing **any** one good from another agent's bundle, including a zero-valued good, eliminates envy. Every result above has a self-contained review entry. These AI-assisted research notes have not undergone external peer review. No priority claim is made.
