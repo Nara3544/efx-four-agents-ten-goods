@@ -46,6 +46,6 @@ Assume this strict inequality in what follows.
 $$
  v_D(U)>v_D(y)+v_D(t).
 $$
-Now give C $\{y,u,v\}$ and D a favorite triple of $V\setminus\{u,v\}$, leaving R the last triple. D's triple covers $U$ by choice; hence it covers $y$ with either $u$ or $v$. It also covers the pair $\{u,v\}$ and R's pair trims (for the former, $y$ need not be a global favorite, but $v_D(y)>K_D(V\setminus\{c\})$ covers $\{u,v\}$). C covers all pair trims by the branch condition. This finishes the proof. ∎
+Now give C $\{y,u,v\}$ and D a favorite triple of $V\setminus\{u,v\}$, leaving R the last triple. D's triple covers $U$ by choice; hence it covers $y$ with either $u$ or $v$. It also covers the pair $\{u,v\}$ and R's pair trims (for the former, $y$ need not be a global favorite, but $v_D(y)>K_D(V\setminus\{c\})$ covers $\{u,v\}$). C covers all pair trims by the branch condition. E covers $\{y,u\}$ and $\{y,v\}$ because $u,v\in F$, and all remaining pairs lie in $V$. This finishes the proof. ∎
 
-Only the case where the three non-R agents have an identical unique favorite and the earlier sufficient tests fail remains within this one-regular-row approach. The proposition does not assert unrestricted 4-by-10 EFX₀.
+The case of three identical unique favorites is handled separately in [the common-favorite proposition](COMMON.md). The proposition does not assert unrestricted 4-by-10 EFX₀.

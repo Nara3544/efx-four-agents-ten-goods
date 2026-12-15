@@ -11,6 +11,6 @@ The unrestricted four-agent, ten-good case is not resolved here.
 
 - **[Two unrestricted agents and a triple–pair test](PAIRS.md).** For $n$ agents and $3n-2$ goods, only $n-2$ agents need to value each triple at least as much as every disjoint pair. The other two can have arbitrary normalized monotone valuations. A self-contained hand proof applies to four agents and ten goods without common item types.
 
-- **[One regular additive agent with no shared unique favorite among the others](one-regular/DISTINCT.md).** Four agents, ten goods. Only one agent must value each triple at least as much as every pair. If the other three do not have an identical unique favorite, the hand proof gives a complete EFX₀ allocation. Some shared-favorite profiles are covered by [additional sufficient tests](one-regular/REGULAR_PARTIAL.md).
+- **[One regular additive agent is enough](one-regular/ONE_REGULAR.md).** Four agents and ten goods, with only one agent required to value any three goods at least as much as any two. The other three can have arbitrary nonnegative additive preferences, including a shared favorite. Complete EFX₀ follows by a self-contained hand proof.
 
 Under EFX₀, removing **any** one good from another agent's bundle, including a zero-valued good, eliminates envy. Every result above has a self-contained review entry. These AI-assisted research notes have not undergone external peer review. No priority claim is made.
