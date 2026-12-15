@@ -1,0 +1,4 @@
+/certificates/
+/*.bin
+/__pycache__/
+/.venv/
