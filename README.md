@@ -9,4 +9,6 @@ The unrestricted four-agent, ten-good case is not resolved here.
 - **[Adding one to four bottom-layer goods](bottom-layer/README.md).** An existing four-agent EFX₀ allocation can be extended without breaking old bundles or reducing utilities if three agents rank the new goods below the old goods. The fourth need not share that ordering.
 - **[One secretive agent](SECRETIVE.md).** A separate theorem: for n≥3, a fixed partition that works whichever block the secretive agent takes is guaranteed exactly for m≤n+2. This is not an ordinary EFX₀ counterexample.
 
+- **[Two unrestricted agents and a triple–pair test](PAIRS.md).** For $n$ agents and $3n-2$ goods, only $n-2$ agents need to value each triple at least as much as every disjoint pair. The other two can have arbitrary normalized monotone valuations. A self-contained hand proof applies to four agents and ten goods without common item types.
+
 Under EFX₀, removing **any** one good from another agent's bundle, including a zero-valued good, eliminates envy. Every result above has a self-contained review entry. These AI-assisted research notes have not undergone external peer review. No priority claim is made.
