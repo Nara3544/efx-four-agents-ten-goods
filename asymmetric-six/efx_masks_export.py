@@ -1,5 +1,5 @@
 """Untrusted proof generator for complete EFX0 + directed protections.
-Usage: python efx_masks_export.py 01,02,31 [full|trim] [timeout_ms = 300000] [sort_row=0]
+Usage: python efx_masks_export.py 01,02,31 [full|trim|half] [timeout_ms = 300000] [sort_row=0]
 Requires a dynamic libz3.so.4, no Python-Z3 package.
 """
 import sys, itertools as it, ctypes as ct, time
@@ -32,7 +32,7 @@ def parse(s):
 def solve(s,mode='full',timeout='300000',sortrow='0'):
     E=parse(s)
     r=int(sortrow)
-    assert mode in ('full','trim')
+    assert mode in ('full','trim','half')
     L=['(set-logic QF_LRA)']
     for i in agents:
         # Positive values >=1 by simultaneous scaling of each row.
@@ -40,10 +40,11 @@ def solve(s,mode='full',timeout='300000',sortrow='0'):
             L += [f'(declare-const x{i}{g} Real)',f'(assert (>= x{i}{g} 1))']
         if r == i:
             L += [f'(assert (>= x{i}{g} x{i}{g+1}))' for g in goods[:-1]]
-        if mode=='trim':
-            # existential lower bound; increasing to true min only makes failure easier
+        if mode in ('trim','half'):
+            # existential lower bound; raising to the allowed maximum only makes failure easier
             L += [f'(declare-const m{i} Real)',f'(assert (>= m{i} 0))']
-            L += [f'(assert (<= m{i} x{i}{g}))' for g in goods]
+            lower = f'(+ m{i} m{i})' if mode=='half' else f'm{i}'
+            L += [f'(assert (<= {lower} x{i}{g}))' for g in goods]
     def sumv(i,gs,extra=''):
         terms=[f'x{i}{g}' for g in gs] + ([extra] if extra else [])
         return '(+ '+' '.join(terms)+')' if len(terms)>1 else terms[0] if terms else '0'

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Independent rational-and-propositional kernel for the six-good UNSAT trace.
 No calls to Z3 or external packages. Reads a JSON proof from stdin.
-Usage: python3 efx_masks_kernel.py 01,02,31 full [sort_row=0] < proof.json
+Usage: python3 efx_masks_kernel.py 01,02,31 full [sort_row=0]
+Alternate mode half uses bonus at most half the minimum; trim uses the full minimum. < proof.json
 Adapted from efx_six_good_noenvy_kernel.py; the regenerated input and dimension differ.
 """
 from fractions import Fraction as F
@@ -21,7 +22,7 @@ def base():
     E,mode=sys.argv[1:3]
     r=int(sys.argv[3]) if len(sys.argv)>=4 else 0
     need(r in range(4) or r==-1)
-    need(mode in ('trim','full'))
+    need(mode in ('trim','full','half'))
     edges={tuple(map(int,e)) for e in E.split(',')}
     need(all(len(e)==2 and set(e)<=set(range(4)) and len(set(e))==2 for e in edges))
     def atom(i,P=(),Q=(),bonus=0,c=-1):
@@ -34,8 +35,8 @@ def base():
     for i in range(4):
         for g in range(6):
             s.add(atom(i,[g]))
-            if mode=='trim':s.add(atom(i,[g],bonus=-1,c=0))
-        if mode=='trim':s.add(atom(i,bonus=1,c=0))
+            if mode in ('trim','half'):s.add(atom(i,[g],bonus=-2 if mode=='half' else -1,c=0))
+        if mode in ('trim','half'):s.add(atom(i,bonus=1,c=0))
     if r!=-1:
         for g in range(5):s.add(atom(r,[g],[g+1],c=0))
     n=0
@@ -54,7 +55,7 @@ def base():
                         failure.add(atom(i,a[j]-{g},a[i],bonus=int((i,j) in edges)))
         s.add(boolean('or',failure))
     need(n==1560)
-    need(len(s)==1560+24+(5 if r!=-1 else 0)+(28 if mode=='trim' else 0))
+    need(len(s)==1560+24+(5 if r!=-1 else 0)+(28 if mode in ('trim','half') else 0))
     return s
 def nega(a):
     if a==BOT:return TOP

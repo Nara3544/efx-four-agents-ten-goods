@@ -19,6 +19,8 @@ Fix a loopless directed graph E on the four agents. On six residual goods let m�
 
 Thus T and A have the same universal graphs, though this alone does not assert pointwise equivalence for every profile. For A, the forbidden patterns are a reciprocal pair, either orientation type of a triangle, a three-step directed path with the forward endpoint shortcut, and a directed four-cycle. In particular, any oriented forest works. Both the diamond 01,02,13,23 and the directed complete bipartite graph 01,02,31,32 work for T and A, even though neither works for F.
 
+For the sharp classification when the permitted deficit is a multiple of the minimum residual value, see [the threshold theorem](efx_masks_half.md).
+
 ## Proof
 
 **Lifting.** T implies A. Give each i its residual bundle Pᵢ and anchor qᵢ. When checking envy of j after deletion of a residual good, the anchor difference is covered by the mᵢ bonus on E or by zero off E. When qⱼ is deleted, a nonempty Pⱼ loses no residual good, but vᵢ(qᵢ) covers any one of them; residual EFX₀ covers the remaining trim. For empty Pⱼ there is nothing to cover after deleting qⱼ.
