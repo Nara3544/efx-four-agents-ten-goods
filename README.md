@@ -13,6 +13,8 @@ The unrestricted four-agent, ten-good case is not resolved here.
 
 - **[One regular additive agent is enough](one-regular/ONE_REGULAR.md).** Four agents and ten goods, with only one agent required to value any three goods at least as much as any two. The other three can have arbitrary nonnegative additive preferences, including a shared favorite. Complete EFX₀ follows by a self-contained hand proof.
 
+- **[Only three agents need the same pair-dominating good](three-cap/THREE_CAP.md).** The fourth can have arbitrary nonnegative additive preferences. The good can be allocated alone to one of the three; a counterexample shows that two such rows do not guarantee that singleton conclusion. Includes an [independent audit and replay](three-cap/AUDIT.md).
+
 - **[A common good dominating every residual pair](COMMON-DOMINANT.md).** Complete EFX₀ exists for four agents and ten goods if for every agent the same good is worth at least any two other goods together. This hand proof handles ties and zeroes, and keeps that good as a singleton without imposing who receives it.
 
 Under EFX₀, removing **any** one good from another agent's bundle, including a zero-valued good, eliminates envy. Every result above has a self-contained review entry. These AI-assisted research notes have not undergone external peer review. No priority claim is made.
