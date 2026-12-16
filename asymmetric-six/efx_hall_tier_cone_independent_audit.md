@@ -1,0 +1,19 @@
+# Independent audit of the two continuous common-tier cones and their cross product
+
+The normalized lower cone has vertices (h,m,ℓ)=(3,2,1),(4,3,1),(5,3,1); its normalized inequalities reduce to 2≤m≤3 and m+1≤h≤2m−1. Indeed m+1≥2m−2 and 2m−1≤m+2 exactly on this interval. The upper cone reduces to 2≤m≤3 and m+2≤h≤2m, with vertices (4,2,1),(5,3,1),(6,3,1). An independent exact routine intersected all boundary-line pairs, retained precisely these feasible vertices, and checked the cone section and whole-row zero boundary. If ℓ=0, 2ℓ≤m≤3ℓ forces m=0, then both upper and lower thresholds force h=0.
+
+**Correction to the cross-product note's last line.** The union of these cones is not the whole convex interval from m+ℓ up to 2m. The two triangles meet only at the normalized point (5,3,1), i.e. on its nonnegative ray. They leave the open band 2m−ℓ<h<m+2ℓ for 2ℓ≤m<3ℓ. Example: (h,m,ℓ)=(7/2,2,1). The certified L×L, U×U and L×U cases remain correct. The published mixed argument should not use that equivalence by itself. Three additional exact proofs in efx_hall_tier_cone_mid_theorem.md now fill the missing middle case and its two mixed products. The closed middle triangle has corners (3,2,1),(4,2,1),(5,3,1). The identity L∪M∪U=[m+ℓ,2m] on 2ℓ≤m≤3ℓ is correct.
+
+**Linear transfer.** For each ordered signature of bundles and every one-good deletion, c(Bᵢ)−c(Bⱼ−g) is a homogeneous linear form in the concerned row's triple. Each individual inequality is nonnegative at the three corresponding corners (by the exact calculation below), so nonnegative for every convex mixture of corners and arbitrary nonnegative scaling. The first known row and second known row can use unrelated mixtures, including zero; changing their numerical valuations does not change any outsider inequality. This justifies the L×U case as a separate product proof. Checking only a general parameter point, or force-swapping the two distinct known rows, is invalid. For U×U and L×L alone, swapping the common-template owners leaves guarded corner conditions and the outsider disjunctions invariant.
+
+**Independent exhaustive enumeration.** Enumerated all 34,105 unordered nonempty four-block partitions of the ten labels by forcing the smallest residual label into a block, then assigned blocks via all distinct owners, with row-feasibility via exact trim totals. Checked *each* allowed deletion in each accepted tier signature for each row's three corners, not solely a representative minimal trim. Regenerated every outsider failure disjunction with signed 21-component integer coefficient vectors. Matches a separate ordered-size kernel exactly (not just cardinality).
+
+| case | labeled passing template | after allowed orientation reduction | unique rejection clauses | distinct ordered tier signatures |
+|---|---:|---:|---:|---:|
+| U×U | 46,820 | 23,410 | 22,990 | 254 |
+| L×L | 55,980 | 27,990 | 27,530 | 272 |
+| L×U | 50,020 | 50,020 | 32,830 | 258 |
+
+The common 36 nonnegative/symmetry assertions separately agree, giving total assertion sizes 23,026, 27,566 and 32,866. The candidate menu is sound: all retained known-row comparisons hold with arbitrary permitted corner mixtures; a counterexample would fail a strict comparison in at least one outsider row for each candidate, and joint positive rescaling of the two unrelated outsider rows makes every chosen gap at least one. Singleton rival omissions are safe by nonnegativity, zeros have no additional effect, and a within-tier common permutation may sort the first outsider without changing the permitted tier classes.
+
+Run `python3 efx_hall_tier_cone_independent.py --compare` beside the three shipped kernels. The mixed exporter regenerated UNSAT in 161.696 seconds, with exact original JSON length 2,949,647 and SHA-256 b4691584e1431a6afe99d58c43ee8eca412eecdc1dbdd5469bed63f1bf619968. The regenerated rational replay passed all 86,666 DAG nodes and 47,141 checked proof steps.
