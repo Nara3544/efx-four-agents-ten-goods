@@ -15,6 +15,8 @@ The unrestricted four-agent, ten-good case is not resolved here.
 
 - **[One regular additive agent is enough](one-regular/ONE_REGULAR.md).** Four agents and ten goods, with only one agent required to value any three goods at least as much as any two. The other three can have arbitrary nonnegative additive preferences, including a shared favorite. Complete EFX₀ follows by a self-contained hand proof.
 
+- **[Two agents sharing a pair-dominating good are enough](two-cap/TWO_CAP.md).** The other two may have arbitrary nonnegative additive preferences. Complete EFX₀ is guaranteed; unlike in the three-row theorem, the shared good cannot always be allocated alone. Includes an [independent audit and replay](two-cap/AUDIT.md).
+
 - **[Only three agents need the same pair-dominating good](three-cap/THREE_CAP.md).** The fourth can have arbitrary nonnegative additive preferences. The good can be allocated alone to one of the three; a counterexample shows that two such rows do not guarantee that singleton conclusion. Includes an [independent audit and replay](three-cap/AUDIT.md).
 
 - **[Two favorite labels, two rows per label](two-pair-cover/TWO_PAIR_COVER.md).** Complete EFX₀ exists if each row's favorite singleton is one of two designated labels, two rows per label, and each favorite covers every pair outside the two labels. Includes an [independent audit and replay](two-pair-cover/AUDIT.md).
