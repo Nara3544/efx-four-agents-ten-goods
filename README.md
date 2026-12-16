@@ -25,6 +25,8 @@ The unrestricted four-agent, ten-good case is not resolved here.
 
 - **[A two-companion extension](two-companion/THEOREM.md).** In a three-to-one favorite split, a weaker flexibility test suffices if no two disjoint minimal charges leave a residual good unused. This restricted theorem needs no separate pair cap; [audit and stress tests](two-companion/AUDIT.md).
 
+- **[A shared supporter for small charge pairs](two-companion/SHARED-X.md).** In a three-to-one favorite split with residual pair caps, a common supporter among the three majority agents suffices under the stated small-pair condition, without any companion inequality.
+
 - **[Distinct favorite goods](DISTINCT-FAVORITES.md).** A matching of favorite goods lifts residual EFX₀ without any pair-value cap, giving existence through 13 goods for four additive agents.
 
 - **[A common good dominating every residual pair](COMMON-DOMINANT.md).** Complete EFX₀ exists for four agents and ten goods if for every agent the same good is worth at least any two other goods together. This hand proof handles ties and zeroes, and keeps that good as a singleton without imposing who receives it.
