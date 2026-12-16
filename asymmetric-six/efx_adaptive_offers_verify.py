@@ -101,4 +101,66 @@ def old_failure_cases():
     E={1:{frozenset([4]):None},2:{frozenset([1]):None}}
     S,stats,w=cull(E);need(not S and stats==[2,1,0]and (w[0],w[1],w[2],w[4])==(0,1,0,2),'abstract witness')
     print('PASS abstract two-round monotone defeating witness')
-if __name__=='__main__': old_failure_cases()
+
+def four_offer_boundary():
+    from itertools import combinations
+    A=[[34,89,12,100,34,56,34,34,78,12],[67,12,67,23,23,67,45,1,89,56],[89,23,1,78,89,89,78,89,1,12]]
+    E,_=exact_menus(A) # Includes candidate empty offer and empty known bundles.
+    U,d,_=cull(E)
+    need(d==[161,161]and len(U)==len(E)==161,'menu census')
+    # Every menu can drop comparable strict suboffers while preserving coverage.
+    # Enumerate *all* antichains of size <=3, not only the inclusion-maximal feasible offers.
+    def closed(S):
+        D={t for b in S for t in down(b)}
+        return all(any(R<=D for R in E[b])for b in S)
+    counts=[]
+    for n in (1,2,3):
+        count=0
+        for S in combinations(sorted(E),n):
+            if any(a&b in (a,b)for a,b in combinations(S,2)):continue
+            count+=1
+            need(not closed(S),('unexpected small closed menu',S))
+        counts.append(count)
+    need(counts==[161,11984,564646],('antichain census',counts))
+    def bmask(B):return sum(1<<g for g in B)
+    witness=(
+        ((1,5,9),(6,7,8),(2,3,4),(0,)),
+        ((1,5,9),(0,8),(6,7),(2,3,4)),
+        ((1,5,9),(0,2),(3,4),(6,7,8)),
+        ((2,3,4),(0,8),(6,7),(1,5,9)),
+    )
+    S={bmask(P[3]) for P in witness}
+    D={t for b in S for t in down(b)}
+    need(len(S)==4 and closed(S),'four-offer menu')
+    for P in witness:
+        need(sorted(g for block in P for g in block)==list(G),'witness allocation')
+        for i in range(3):
+            own=sum(A[i][g]for g in P[i])
+            need(all(own>=sum(A[i][g]for g in P[j]if g!=h)for j in I if i!=j for h in P[j]),'known-owner trim')
+            need(all(t in D for t in trims(bmask(P[i]))),'unsupported witness trim')
+    print('PASS positive integer profile requires exactly four adaptive offers',counts)
+
+def size_six_boundary():
+    A=((75,33,20,8,3,2,1,1,1,1),
+       (73,37,16,5,3,2,1,1,1,1),
+       (71,48,18,8,4,1,1,1,1,1))
+    E,_=exact_menus(A)
+    U,d,_=cull(E)
+    need(d==[131,11,11],('full closure census',d))
+    R=sum(1<<g for g in range(3,10))
+    need(R in U and R.bit_count()==7,'residual must be available')
+    small={b:Q for b,Q in E.items()if b.bit_count()<=5}
+    V,n,w=cull(small)
+    need(not V and w is not None,'expected loss without size six')
+    # A singleton menu {R} is enough: known singletons 0,1,2 are EFX toward R.
+    Z={R:E[R]}
+    need(cull(Z)[0]=={R},'singleton offer family is valid')
+    # Occupied size 8 impossible with 3 positive known rows needing nonempty.
+    need(max(b.bit_count()for b in U)==7,'largest offer bound')
+    B,c6,_=cull({b:Q for b,Q in E.items()if b.bit_count()<=6})
+    need(B and c6==[130,10,10]and n==[123,0],'six-offer sharpness')
+    print('PASS largest block in a universal menu must be at least six; cap-five/cap-six rounds',n,c6)
+if __name__=='__main__':
+    old_failure_cases()
+    four_offer_boundary()
+    size_six_boundary()
