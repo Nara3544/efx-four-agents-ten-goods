@@ -36,3 +36,5 @@ Under EFX₀, removing **any** one good from another agent's bundle, including a
 ### Six-good directed no-envy lemma
 
 [Complete EFX₀ plus one designated no-envy direction](asymmetric-six/efx_six_good_asymmetric_slack.md) holds for four additive agents and six goods. Two independently generated exact QF_LRA encodings were replayed with Z3; see the [audit](asymmetric-six/efx_six_good_asymmetric_independent_audit.md). This implies a restricted ten-good case, not the unrestricted conjecture.
+
+[Two directed no-envy conditions](asymmetric-six/efx_six_good_two_directed.md) are also possible unless they are opposite directions on the same pair. See the [independent replay](asymmetric-six/efx_six_good_two_directed_independent_audit.md) and the restricted ten-good extension.
