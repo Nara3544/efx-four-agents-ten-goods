@@ -21,6 +21,8 @@ The unrestricted four-agent, ten-good case is not resolved here.
 
 - **[Two favorite labels, two rows per label](two-pair-cover/TWO_PAIR_COVER.md).** Complete EFX₀ exists if each row's favorite singleton is one of two designated labels, two rows per label, and each favorite covers every pair outside the two labels. Includes an [independent audit and replay](two-pair-cover/AUDIT.md).
 
+- **[Favorites split three-to-one with one flexible row](one-flexible-y/THEOREM.md).** Each favorite must cover every pair outside the two favorite labels. Just one of the three agents sharing a favorite must also value the other favorite paired with any residual good at least as much. Includes an [independent audit and exact local replay](one-flexible-y/AUDIT.md).
+
 - **[A common good dominating every residual pair](COMMON-DOMINANT.md).** Complete EFX₀ exists for four agents and ten goods if for every agent the same good is worth at least any two other goods together. This hand proof handles ties and zeroes, and keeps that good as a singleton without imposing who receives it.
 
 Under EFX₀, removing **any** one good from another agent's bundle, including a zero-valued good, eliminates envy. Every result above has a self-contained review entry. These AI-assisted research notes have not undergone external peer review. No priority claim is made.
