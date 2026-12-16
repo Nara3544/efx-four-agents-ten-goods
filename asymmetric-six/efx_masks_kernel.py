@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Independent rational-and-propositional kernel for the six-good UNSAT trace.
 No calls to Z3 or external packages. Reads a JSON proof from stdin.
-Usage: python3 efx_masks_kernel.py 01,02,31 full [sort_row=0]
-Alternate mode half uses bonus at most half the minimum; trim uses the full minimum. < proof.json
+Usage: python3 efx_masks_kernel.py 01,02,31 full [sort_row=0] < proof.json
+Modes half and trim cap a common bonus per row; weighted caps each edge and marked pair.
 Adapted from efx_six_good_noenvy_kernel.py; the regenerated input and dimension differ.
 """
 from fractions import Fraction as F
@@ -10,7 +10,7 @@ from functools import cache
 from itertools import product
 import collections, json, sys
 
-ZERO=(F(0),)*29
+ZERO=(F(0),)*31
 BOT=('false',)
 TOP=('true',)
 PROOF_KINDS={'asserted','hypothesis','th-lemma','unit-resolution','lemma','rewrite','trans','monotonicity','mp','not-or-elim'}
@@ -22,14 +22,17 @@ def base():
     E,mode=sys.argv[1:3]
     r=int(sys.argv[3]) if len(sys.argv)>=4 else 0
     need(r in range(4) or r==-1)
-    need(mode in ('trim','full','half'))
+    need(mode in ('trim','full','half','weighted'))
     edges={tuple(map(int,e)) for e in E.split(',')}
     need(all(len(e)==2 and set(e)<=set(range(4)) and len(set(e))==2 for e in edges))
-    def atom(i,P=(),Q=(),bonus=0,c=-1):
+    def atom(i,P=(),Q=(),bonus=0,c=-1,targets=()):
         w=list(ZERO)
         for g in P:w[6*i+g]+=1
         for g in Q:w[6*i+g]-=1
-        w[24+i]=F(bonus); w[-1]=F(c)
+        if mode=='weighted':
+            for j in targets:w[24+('01','02','03','12','13','23').index(f'{i}{j}')]=F(bonus)
+        else:w[24+i]=F(bonus)
+        w[-1]=F(c)
         return ('q',False,tuple(w))
     s=set()
     for i in range(4):
@@ -37,6 +40,18 @@ def base():
             s.add(atom(i,[g]))
             if mode in ('trim','half'):s.add(atom(i,[g],bonus=-2 if mode=='half' else -1,c=0))
         if mode in ('trim','half'):s.add(atom(i,bonus=1,c=0))
+    domain_extra=0
+    if mode=='weighted':
+        need(all(i<j for i,j in edges))
+        for i,j in edges:
+            s.add(atom(i,bonus=1,c=0,targets=(j,)))
+            for g in range(6): s.add(atom(i,[g],bonus=-1,c=0,targets=(j,)))
+            domain_extra += 7
+            for h,k in edges:
+                if h!=j:continue
+                need((i,k) in edges)
+                for g in range(6): s.add(atom(i,[g],bonus=-1,c=0,targets=(j,k)))
+                domain_extra += 6
     if r!=-1:
         for g in range(5):s.add(atom(r,[g],[g+1],c=0))
     n=0
@@ -52,10 +67,10 @@ def base():
                     failure.add(atom(i,a[j],a[i]))
                 elif len(a[j])>=2:
                     for g in a[j]:
-                        failure.add(atom(i,a[j]-{g},a[i],bonus=int((i,j) in edges)))
+                        failure.add(atom(i,a[j]-{g},a[i],bonus=int((i,j) in edges),targets=(j,) if (i,j) in edges else ()))
         s.add(boolean('or',failure))
     need(n==1560)
-    need(len(s)==1560+24+(5 if r!=-1 else 0)+(28 if mode in ('trim','half') else 0))
+    need(len(s)==1560+24+domain_extra+(5 if r!=-1 else 0)+(28 if mode in ('trim','half') else 0))
     return s
 def nega(a):
     if a==BOT:return TOP
@@ -100,7 +115,7 @@ def fm_unsat(low):
             p=sum(v[idx]>0 for v in active)
             n=sum(v[idx]<0 for v in active)
             return (p*n,-p-n,idx)
-        _,_,i=min(priority(i) for i in range(28) if any(v[i] for v in active))
+        _,_,i=min(priority(i) for i in range(30) if any(v[i] for v in active))
         nxt={v:s for v,s in active.items() if not v[i]}
         pos=[(v,s) for v,s in active.items() if v[i]>0]
         neg=[(v,s) for v,s in active.items() if v[i]<0]
@@ -160,7 +175,7 @@ def sortcheck(nodes):
         k,args=node
         need(isinstance(k,str) and type(args) is list,'bad node shape')
         if k=='variable':
-            need(len(args)==1 and type(args[0]) is int and 0<=args[0]<28,'bad variable')
+            need(len(args)==1 and type(args[0]) is int and 0<=args[0]<30,'bad variable')
             t='real'
         elif k=='number':
             need(len(args)==1 and type(args[0]) is str,'number must be exact decimal or rational')
@@ -213,8 +228,8 @@ class Replay:
         if k=='number':
             need(len(args)==1 and isinstance(args[0],str));return (*ZERO[:-1],F(args[0]))
         if k=='variable':
-            need(len(args)==1 and type(args[0]) is int and 0<=args[0]<28)
-            return tuple(F(q==args[0]) for q in range(29))
+            need(len(args)==1 and type(args[0]) is int and 0<=args[0]<30)
+            return tuple(F(q==args[0]) for q in range(31))
         need(k in ('+','-','*','to_real'),('not real expression',j,k))
         v=[self.linear(i) for i in args]
         if k=='to_real':

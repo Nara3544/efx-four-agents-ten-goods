@@ -21,6 +21,8 @@ Thus T and A have the same universal graphs, though this alone does not assert p
 
 For the sharp classification when the permitted deficit is a multiple of the minimum residual value, see [the threshold theorem](efx_masks_half.md).
 
+For unequal caps, see [the weighted classification](efx_masks_weight.md) and [its matching corollary](efx_masks_two_excess.md).
+
 ## Proof
 
 **Lifting.** T implies A. Give each i its residual bundle Pᵢ and anchor qᵢ. When checking envy of j after deletion of a residual good, the anchor difference is covered by the mᵢ bonus on E or by zero off E. When qⱼ is deleted, a nonempty Pⱼ loses no residual good, but vᵢ(qᵢ) covers any one of them; residual EFX₀ covers the remaining trim. For empty Pⱼ there is nothing to cover after deleting qⱼ.

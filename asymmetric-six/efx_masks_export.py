@@ -1,5 +1,5 @@
 """Untrusted proof generator for complete EFX0 + directed protections.
-Usage: python efx_masks_export.py 01,02,31 [full|trim|half] [timeout_ms = 300000] [sort_row=0]
+Usage: python efx_masks_export.py 01,02,31 [full|trim|half|weighted] [timeout_ms = 300000] [sort_row=0]
 Requires a dynamic libz3.so.4, no Python-Z3 package.
 """
 import sys, itertools as it, ctypes as ct, time
@@ -32,7 +32,7 @@ def parse(s):
 def solve(s,mode='full',timeout='300000',sortrow='0'):
     E=parse(s)
     r=int(sortrow)
-    assert mode in ('full','trim','half')
+    assert mode in ('full','trim','half','weighted')
     L=['(set-logic QF_LRA)']
     for i in agents:
         # Positive values >=1 by simultaneous scaling of each row.
@@ -45,6 +45,16 @@ def solve(s,mode='full',timeout='300000',sortrow='0'):
             L += [f'(declare-const m{i} Real)',f'(assert (>= m{i} 0))']
             lower = f'(+ m{i} m{i})' if mode=='half' else f'm{i}'
             L += [f'(assert (<= {lower} x{i}{g}))' for g in goods]
+    if mode=='weighted':
+        # Input is a transitively closed subgraph of the natural order.
+        assert all(i<j for i,j in E)
+        for i,j in sorted(E):
+            L += [f'(declare-const w{i}{j} Real)',f'(assert (>= w{i}{j} 0))']
+            L += [f'(assert (<= w{i}{j} x{i}{g}))' for g in goods]
+        for i,j,k in it.combinations(agents,3):
+            if (i,j) in E and (j,k) in E:
+                assert (i,k) in E
+                L += [f'(assert (<= (+ w{i}{j} w{i}{k}) x{i}{g}))' for g in goods]
     def sumv(i,gs,extra=''):
         terms=[f'x{i}{g}' for g in gs] + ([extra] if extra else [])
         return '(+ '+' '.join(terms)+')' if len(terms)>1 else terms[0] if terms else '0'
@@ -58,7 +68,7 @@ def solve(s,mode='full',timeout='300000',sortrow='0'):
             if (i,j) in E and mode=='full':
                 bad.add(f'(<= {own} {sumv(i,rival)})')
             elif len(rival)>1:
-                bonus=f'm{i}' if (i,j) in E else ''
+                bonus=(f'w{i}{j}' if mode=='weighted' else f'm{i}') if (i,j) in E else ''
                 for g in rival:
                     rem=tuple(h for h in rival if h!=g)
                     bad.add(f'(<= {own} {sumv(i,rem,bonus)})')
@@ -112,6 +122,8 @@ def encode(n):
   ar=appnum(ctx,n)
   if ar==0 and k.startswith('m'):
    i=int(k[1:]);k='variable';a=[24+i]
+  elif ar==0 and k.startswith('w'):
+   i,j=map(int,k[1:]); k='variable'; a=[24+list(it.combinations(agents,2)).index((i,j))]
   elif ar==0 and k.startswith('x'):
    i,j=map(int,k[1:]);k='variable';a=[6*i+j]
   else:a=[encode(apparg(ctx,n,i)) for i in range(ar)]
