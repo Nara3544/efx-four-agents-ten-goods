@@ -32,3 +32,7 @@ The unrestricted four-agent, ten-good case is not resolved here.
 - **[A common good dominating every residual pair](COMMON-DOMINANT.md).** Complete EFX₀ exists for four agents and ten goods if for every agent the same good is worth at least any two other goods together. This hand proof handles ties and zeroes, and keeps that good as a singleton without imposing who receives it.
 
 Under EFX₀, removing **any** one good from another agent's bundle, including a zero-valued good, eliminates envy. Every result above has a self-contained review entry. These AI-assisted research notes have not undergone external peer review. No priority claim is made.
+
+### Six-good directed no-envy lemma
+
+[Complete EFX₀ plus one designated no-envy direction](asymmetric-six/efx_six_good_asymmetric_slack.md) holds for four additive agents and six goods. Two independently generated exact QF_LRA encodings were replayed with Z3; see the [audit](asymmetric-six/efx_six_good_asymmetric_independent_audit.md). This implies a restricted ten-good case, not the unrestricted conjecture.
