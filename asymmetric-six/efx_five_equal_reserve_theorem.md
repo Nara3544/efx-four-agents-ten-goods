@@ -1,6 +1,6 @@
 # Exact repair of maximal five-good offers with identical reserve columns
 
-## Statement
+## Positive baseline statement
 
 Fix ten labelled goods and three **strictly positive additive** utility rows. A feasible offer B is one that a fourth, not yet valued chooser could receive, after assigning the complement to the three known owners so every known owner's EFX₀ comparison holds, including comparisons to B. Let E be the set of all such feasible offers and D its downward closure. Write F(E) for offers with at least one feasible response in which every one-good trim of a known bundle is in D.
 
@@ -34,4 +34,36 @@ The exporter (untrusted, needs `libz3.so.4`) builds an SMT formula from a walk o
 
 Reference run: 14,264 DAG nodes, 8,817 checked inference steps, 515,402 bytes, SHA-256 `b2d3fa941c162fab4754a0b77afa7be444bbffef35debfacc4d128c007252cd2`. A different solver version may generate a different sound proof. The regenerated census is exactly 90/240/2,026 and remains independent of the exporter's search. There is no assumption on how a support splits B: the directly verified obstructions in `efx_adaptive_five_indivisible_reserve.md` show that, even for equal columns, one cannot require three reserve goods to stay together, nor require each known owner to retain an old residual label.
 
-**Follow-up target.** Replace the identical-copy assumption by four equal reserve columns plus one free exceptional column. Only the exceptional label placement is added to the count enumeration. For a zero-boundary proof, the number of nonempty known blocks cannot be assumed unless the reserve has positive trim in each row; one must add empty-bundle cases separately or prove a nonempty repair directly at the boundary.
+## Extension A: five identical reserve columns, allowing any zero values
+
+**Theorem A.** The same result B∈F(E) holds for **all nonnegative additive known rows**, with five identical reserve columns. More precisely, either B has a feasible response with all known block sizes at most two, or every one-good trim of the largest known block of every feasible response is contained in a feasible offer. The alternatives now include genuinely empty known blocks. This is proved directly at the boundary, not by perturbing the hypothesis that a fixed B is feasible.
+
+A sorted triple of sizes summing to five is either 2,2,1 (all trims singleton/empty), 3,1,1, 3,2,0, 4,1,0, or 5,0,0. In the latter four cases there is exactly one known block of size greater than two. Sort the owners with that block first, then label its goods so an unsupported one-good trim, if any, consists of its smallest labels. This choice is just permutation symmetry; no valuation ranking assumption is imposed. The remaining known blocks have only trivial trims and therefore do not matter to the unsupported target. The four corresponding shape/mask arguments are 311/3, 320/3, 410/7, 500/15, where the mask uses bits 0–4 for the residual labels.
+
+Independent shape census: 90 small-size alternatives, 781 labelled assignments with a strictly larger offer, and 3,584/3,584/896/224 marked-trim-containing offers together with all their counted responses. The maximality count 781 is the number of ownership words on the five residual labels in which at least one goes to the fourth agent, namely 4^5−3^5. It includes all bigger offers and all empty known blocks, unlike the positive baseline. The marked-trim alternatives also include all placements of the nonmarked residual labels, all compositions of the reserve copies, and all empty known blocks. Inputs only say values ≥0. The kernel admits the directly recomputed assertion and its equivalent version with universally true constant inequalities removed, to account for Z3 registering a reduced clause when some owner is empty.
+
+```sh
+for spec in '311 3' '320 3' '410 7' '500 15'; do
+    set -- $spec
+    python3 efx_five_equal_reserve_nonneg_export.py "$1" "$2" > "proof-$1.json"
+    python3 efx_five_equal_reserve_nonneg_kernel.py "$1" "$2" < "proof-$1.json"
+done
+```
+
+| Known shape | DAG nodes | Checked inferences | SHA-256 |
+|---|---:|---:|---|
+| 311 | 19,716 | 12,875 | `e9939cbfc172d3f9aae3dbaa0dc35dd6be03e968b13a860ab885dfd5a157e534` |
+| 320 | 4,571 | 2,264 | `bf7ebc249764a3700c120d7b9a29e631e151719a00b5905b95b56fee24339f44` |
+| 410 | 759 | 270 | `cf8348b5bc86d9ef706eaa9a4ba19e50e6159aed23c8dc5c7904336fc2b8a0b5` |
+| 500 | 598 | 181 | `661ac51986f9bbb6ad5746c704cee59ac105f3cd26e0fe00b0bf530a91c9335b` |
+
+## Extension B: four identical reserve columns and one arbitrary reserve label
+
+**Theorem B.** The positive baseline holds if only **four of the five reserve goods share a column**; the fifth reserve label is unrestricted. This variant still assumes all known valuations are strictly positive. The four-copy count can be decomposed by four-bin compositions, and the exceptional reserve label is in the offer when testing B or a superset of B, but may be assigned to any of the four blocks when testing a marked-trim support. It retains its own valuation variable, and its deletion is tested separately from all four identical copies. No value relation or row-wise order between the exceptional label and a copy is used. The analogous 3+1+1 reserve compression was explored but the solver did not finish; no positive or negative result for that regime is claimed.
+
+The 21-variable exact replay checks 48,083 DAG nodes and 31,595 inferences, regenerating 90/240/5,554 candidate states and 5,914 distinct axioms. Its reference 2,037,261-byte trace hash is `e77732c7c789d5e13832b850f8b5f943fbed69e04d2d38b0ee3667c3b0b97bd9`.
+
+```sh
+python3 efx_five_exception_reserve_export.py 1 > proof-4plus1.json
+python3 efx_five_exception_reserve_kernel.py 1 < proof-4plus1.json
+```
